@@ -22,6 +22,7 @@
 
   .scholar-footer-brand img {
     display: block;
+    filter: brightness(0) invert(1);
     height: auto;
     margin-bottom: 0.7rem;
     max-width: 19rem;
