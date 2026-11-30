@@ -8,9 +8,14 @@ import {
   Inject,
   ViewChild,
 } from '@angular/core';
-import { PRIMARY_OUTLET, Router } from '@angular/router';
+import {
+  NavigationEnd,
+  PRIMARY_OUTLET,
+  Router,
+} from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 
 import { HomePageTourService } from './home-page-tour.service';
 
@@ -78,6 +83,7 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
   private readonly stepDuration = Math.floor(this.maxTourDuration / this.steps.length);
   private readonly isBrowser: boolean;
   private tourRequestSubscription?: Subscription;
+  private routerSubscription?: Subscription;
   private startupTimer?: number;
   private positionTimer?: number;
   private focusTimer?: number;
@@ -100,21 +106,10 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
       return;
     }
     this.tourRequestSubscription = this.tourService.startRequests$.subscribe(() => this.startTour());
-    try {
-      if (localStorage.getItem(this.storageKey) !== 'true') {
-        this.startupTimer = window.setTimeout(() => {
-          if (this.isHomePage() && document.querySelector(this.steps[0].target)) {
-            this.startTour(true);
-          }
-        }, 400);
-      }
-    } catch {
-      this.startupTimer = window.setTimeout(() => {
-        if (this.isHomePage() && document.querySelector(this.steps[0].target)) {
-          this.startTour(true);
-        }
-      }, 400);
-    }
+    this.routerSubscription = this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+    ).subscribe(() => this.scheduleHomePageTour());
+    this.scheduleHomePageTour();
   }
 
   ngOnDestroy(): void {
@@ -124,6 +119,7 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
     this.clearCountdownTimer();
     this.clearAutoAdvanceTimer();
     this.tourRequestSubscription?.unsubscribe();
+    this.routerSubscription?.unsubscribe();
   }
 
   startTour(firstVisit = false): void {
@@ -261,6 +257,19 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
     } catch {
       // Tour completion still works when browser storage is restricted.
     }
+  }
+
+  /** Start a fresh automatic tour whenever the visitor opens the home page. */
+  private scheduleHomePageTour(): void {
+    this.clearStartupTimer();
+    if (!this.isHomePage()) {
+      return;
+    }
+    this.startupTimer = window.setTimeout(() => {
+      if (this.isHomePage() && document.querySelector(this.steps[0].target)) {
+        this.startTour();
+      }
+    }, 400);
   }
 
   private resetHighlight(): void {
