@@ -608,7 +608,7 @@
       display: grid !important;
       gap: clamp(0.75rem, 1.8vw, 1.5rem) !important;
       grid-template-columns: minmax(0, 3fr) max-content minmax(14rem, 1fr);
-      min-height: 138px;
+      min-height: var(--ds-header-height);
       padding: 0 clamp(1rem, 3vw, 2.5rem) !important;
     }
 
@@ -620,16 +620,16 @@
       grid-column: 1;
       justify-self: start;
       left: auto;
-      height: 112px;
+      height: 60px;
       overflow: hidden;
       position: static;
     }
 
     img#header-logo {
-      height: 256px;
+      height: 137px;
       max-height: none;
       max-width: none;
-      transform: translateY(-56px);
+      transform: translateY(-30px);
       width: auto;
     }
 
