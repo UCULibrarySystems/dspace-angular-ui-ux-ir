@@ -608,7 +608,7 @@
       display: grid !important;
       gap: clamp(0.75rem, 1.8vw, 1.5rem) !important;
       grid-template-columns: minmax(0, 3fr) max-content minmax(14rem, 1fr);
-      min-height: calc(var(--ds-header-height) * 3);
+      min-height: 252px;
       padding: 0 clamp(1rem, 3vw, 2.5rem) !important;
     }
 
@@ -624,8 +624,8 @@
     }
 
     img#header-logo {
-      height: calc(var(--ds-header-logo-height) * 3);
-      max-height: calc(var(--ds-header-logo-height) * 3);
+      height: 192px;
+      max-height: 192px;
       max-width: min(72vw, 72rem);
       width: auto;
     }
