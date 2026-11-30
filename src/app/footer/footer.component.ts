@@ -26,7 +26,6 @@ import {
   take,
 } from 'rxjs';
 
-import { MarkdownViewerComponent } from '../shared/markdown-viewer/markdown-viewer.component';
 
 @Component({
   selector: 'ds-base-footer',
@@ -34,7 +33,6 @@ import { MarkdownViewerComponent } from '../shared/markdown-viewer/markdown-view
   templateUrl: 'footer.component.html',
   imports: [
     AsyncPipe,
-    MarkdownViewerComponent,
     RouterLink,
     TranslateModule,
   ],
