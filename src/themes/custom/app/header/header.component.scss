@@ -607,7 +607,8 @@
     #main-site-header-container {
       display: grid !important;
       gap: clamp(0.75rem, 1.8vw, 1.5rem) !important;
-      grid-template-columns: minmax(14rem, 1fr) max-content minmax(14rem, 1fr);
+      grid-template-columns: minmax(0, 3fr) max-content minmax(14rem, 1fr);
+      min-height: calc(var(--ds-header-height) * 3);
       padding: 0 clamp(1rem, 3vw, 2.5rem) !important;
     }
 
@@ -623,10 +624,10 @@
     }
 
     img#header-logo {
-      height: auto;
-      max-height: calc(var(--ds-header-height) - 0.75rem);
-      max-width: 100%;
-      width: clamp(14rem, 27vw, 24rem);
+      height: calc(var(--ds-header-logo-height) * 3);
+      max-height: calc(var(--ds-header-logo-height) * 3);
+      max-width: min(72vw, 72rem);
+      width: auto;
     }
 
     #desktop-navbar {
