@@ -259,17 +259,25 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  /** Start a fresh automatic tour whenever the visitor opens the home page. */
+  /** Start the automatic tour only for a visitor's first home-page visit. */
   private scheduleHomePageTour(): void {
     this.clearStartupTimer();
-    if (!this.isHomePage()) {
+    if (!this.isHomePage() || this.hasSeenTour()) {
       return;
     }
     this.startupTimer = window.setTimeout(() => {
-      if (this.isHomePage() && document.querySelector(this.steps[0].target)) {
-        this.startTour();
+      if (this.isHomePage() && !this.hasSeenTour() && document.querySelector(this.steps[0].target)) {
+        this.startTour(true);
       }
     }, 400);
+  }
+
+  private hasSeenTour(): boolean {
+    try {
+      return localStorage.getItem(this.storageKey) === 'true';
+    } catch {
+      return false;
+    }
   }
 
   private resetHighlight(): void {
