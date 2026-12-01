@@ -158,8 +158,8 @@ export class HomeNewsComponent implements OnInit, OnDestroy {
 
   private defaultMessage(): HeroMessage {
     return {
-      title: 'Uganda Christian University Digital Institutional Repository',
-      message: 'Scholar preserves and shares UCU scholarship in support of open access, Christian scholarship, and knowledge that serves Uganda and the wider world.',
+      title: 'UCU Scholar: Undergraduate Research Repository',
+      message: 'UCU Scholar preserves and shares approved undergraduate research in support of open access, Christian scholarship, and knowledge that serves Uganda and the wider world.',
       linkText: 'Read more',
     };
   }

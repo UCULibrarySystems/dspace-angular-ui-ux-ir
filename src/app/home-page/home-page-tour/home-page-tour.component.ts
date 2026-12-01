@@ -41,8 +41,8 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
   readonly steps: TourStep[] = [
     {
       target: '[data-ucu-tour="navigation"]',
-      title: 'Browse repository sections',
-      description: 'Use this navigation to browse communities and collections, explore repository lists, and open statistics.',
+      title: 'Browse UCU Scholar sections',
+      description: 'Use this navigation to browse undergraduate research communities and collections, explore student research records, and open statistics.',
     },
     {
       target: '[data-ucu-tour="login"]',
@@ -51,23 +51,23 @@ export class HomePageTourComponent implements AfterViewInit, OnDestroy {
     },
     {
       target: '[data-ucu-tour="updates"]',
-      title: 'Research impact and updates',
-      description: 'Use this panel to read featured research and repository updates, and follow its links or controls to explore more.',
+      title: 'Undergraduate research impact and updates',
+      description: 'Use this panel to read featured undergraduate research and UCU Scholar updates, and follow its links or controls to explore more.',
     },
     {
       target: '[data-ucu-tour="guidance"]',
-      title: 'Repository guidance',
-      description: 'Choose Deposit guidance, Data reuse, or Governance to learn about submitting work, reusing data, and repository policies.',
+      title: 'UCU Scholar guidance',
+      description: 'Choose Deposit guidance, Data reuse, or Governance to learn about submitting undergraduate work, reusing data, and UCU Scholar policies.',
     },
     {
       target: '[data-ucu-tour="search"]',
-      title: 'Search repository records',
-      description: 'Enter keywords to find repository records. Use filters on the results page to narrow your matches.',
+      title: 'Search undergraduate research',
+      description: 'Enter keywords to find UCU Scholar undergraduate research records. Use filters on the results page to narrow your matches.',
     },
     {
       target: '[data-ucu-tour="recent"]',
       title: 'Recently added records',
-      description: 'Browse recently added records. Open an item to read its metadata and abstract and access any available files.',
+      description: 'Browse recently added undergraduate research. Open an item to read its metadata and abstract and access any available files.',
     },
   ];
 

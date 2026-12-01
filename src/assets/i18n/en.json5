@@ -2132,7 +2132,7 @@
 
   "footer.ucu.name": "Uganda Christian University Libraries and Archives",
 
-  "footer.ucu.license": "Repository metadata and site content are distributed under the Creative Commons Attribution (CC BY) license; authors retain ownership of copyright and licensing rights for their publications.",
+  "footer.ucu.license": "UCU Scholar metadata and site content are distributed under the Creative Commons Attribution (CC BY) license; undergraduate authors retain ownership of copyright and licensing rights for their work.",
 
   "footer.link.accessibility": "Accessibility settings",
 
@@ -2167,12 +2167,12 @@
 
   "footer.link.coar-notify-support": "COAR Notify",
 
-  "info.repository-license": "Repository license",
-  "info.repository-license.title": "Scholar repository license and distribution policy",
+  "info.repository-license": "UCU Scholar undergraduate research licence",
+  "info.repository-license.title": "UCU Scholar undergraduate research licence and distribution policy",
   "info.open-access": "Open access policy",
-  "info.open-access.title": "Uganda Christian University open access policy",
+  "info.open-access.title": "UCU Scholar undergraduate research open access policy",
   "info.cc-by-4": "CC BY 4.0 policy",
-  "info.cc-by-4.title": "CC BY 4.0 policy for UCU Scholar",
+  "info.cc-by-4.title": "CC BY 4.0 policy for UCU Scholar undergraduate research",
 
   "forgot-email.form.header": "Forgot Password",
 
@@ -2446,11 +2446,11 @@
 
   "home.breadcrumbs": "Home",
 
-  "home.search-form.placeholder": "Search the repository ...",
+  "home.search-form.placeholder": "Search UCU Scholar undergraduate research ...",
 
   "home.title": "Home",
 
-  "home.top-level-communities.head": "Communities in Uganda Christian University Digital Institutional Repository",
+  "home.top-level-communities.head": "Undergraduate research communities in UCU Scholar",
 
   "home.top-level-communities.help": "Select a community to browse its collections.",
 
@@ -3779,7 +3779,7 @@
 
   "login.form.forgot-password": "Have you forgotten your password?",
 
-  "login.form.header": "Please log in to UCU Institutional Repository",
+  "login.form.header": "Please log in to UCU Scholar Undergraduate Research Repository",
 
   "login.form.new-user": "New user? Click here to register.",
 
@@ -3799,7 +3799,7 @@
 
   "login.breadcrumbs": "Login",
 
-  "logout.form.header": "Log out from UCU Institutional Repository",
+  "logout.form.header": "Log out from UCU Scholar Undergraduate Research Repository",
 
   "logout.form.submit": "Log out",
 
@@ -4836,9 +4836,9 @@
 
   "repository.image.logo": "Repository logo",
 
-  "repository.title": "Scholar",
+  "repository.title": "UCU Scholar Undergraduate Research Repository",
 
-  "repository.title.prefix": "Scholar | ",
+  "repository.title.prefix": "UCU Scholar | ",
 
   "resource-policies.add.button": "Add",
 
@@ -4996,7 +4996,7 @@
 
   "search.breadcrumbs": "Search",
 
-  "search.search-form.placeholder": "Search the repository ...",
+  "search.search-form.placeholder": "Search UCU Scholar undergraduate research ...",
 
   "search.filters.remove": "Remove filter of type {{ type }} with value {{ value }}",
 
@@ -5314,7 +5314,7 @@
 
   "search.form.search_dspace": "All repository",
 
-  "search.form.scope.all": "All of UCU Repository",
+  "search.form.scope.all": "All UCU Scholar undergraduate research",
 
   "search.results.head": "Search Results",
 

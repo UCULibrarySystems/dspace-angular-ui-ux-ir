@@ -1,4 +1,4 @@
-<section class="ucu-hero" aria-label="Uganda Christian University Digital Institutional Repository">
+<section class="ucu-hero" aria-label="UCU Scholar undergraduate research repository">
   <img
     class="ucu-hero-image"
     src="assets/custom/images/ucu-hero-bishop-tucker.jpg"
@@ -6,8 +6,8 @@
     width="2560"
     height="1388">
   <div class="container ucu-hero-layout">
-    <section class="ucu-hero-panel" aria-label="Research impact and repository updates" data-ucu-tour="updates">
-      <div class="ucu-hero-panel-heading">Research impact and repository updates</div>
+    <section class="ucu-hero-panel" aria-label="Undergraduate research impact and UCU Scholar updates" data-ucu-tour="updates">
+      <div class="ucu-hero-panel-heading">Undergraduate research impact and UCU Scholar updates</div>
       <div class="ucu-hero-panel-content">
         @if (homeNewsSlides$ | async; as slides) {
           <div class="ucu-hero-carousel" aria-live="polite">
@@ -47,35 +47,35 @@
   </div>
 </section>
 
-<section class="ucu-discovery-section" aria-label="Repository guidance and search">
+<section class="ucu-discovery-section" aria-label="UCU Scholar guidance and search">
   <div class="container">
-    <nav class="ucu-guide-tabs" aria-label="Repository guidance" data-ucu-tour="guidance">
+    <nav class="ucu-guide-tabs" aria-label="UCU Scholar guidance" data-ucu-tour="guidance">
       <a class="ucu-guide-tab" [routerLink]="['/info/deposit']">
         <img class="ucu-guide-tab-icon" src="assets/custom/images/guidance-deposit.png" alt="" aria-hidden="true">
         <span class="ucu-guide-tab-content">
           <span class="ucu-guide-tab-title">How to deposit</span>
-          <span class="ucu-guide-tab-copy">Deposit processes and eligibility</span>
+          <span class="ucu-guide-tab-copy">Deposit approved undergraduate research</span>
         </span>
       </a>
       <a class="ucu-guide-tab" [routerLink]="['/info/data']">
         <img class="ucu-guide-tab-icon" src="assets/custom/images/guidance-data-reuse.png" alt="" aria-hidden="true">
         <span class="ucu-guide-tab-content">
           <span class="ucu-guide-tab-title">Data reuse</span>
-          <span class="ucu-guide-tab-copy">Discover, reuse and cite repository data</span>
+          <span class="ucu-guide-tab-copy">Discover, reuse and cite undergraduate research data</span>
         </span>
       </a>
       <a class="ucu-guide-tab" [routerLink]="['/info/quality']">
         <img class="ucu-guide-tab-icon" src="assets/custom/images/guidance-governance.png" alt="" aria-hidden="true">
         <span class="ucu-guide-tab-content">
           <span class="ucu-guide-tab-title">Governance</span>
-          <span class="ucu-guide-tab-copy">Repository governance and policies</span>
+          <span class="ucu-guide-tab-copy">UCU Scholar governance and policies</span>
         </span>
       </a>
     </nav>
 
     <form class="ucu-discovery-search" action="/search" method="get" role="search" data-ucu-tour="search">
-      <label class="visually-hidden" for="ucu-home-search-query">Search the repository</label>
-      <input id="ucu-home-search-query" class="form-control" type="search" name="query" placeholder="Search the repository ...">
+      <label class="visually-hidden" for="ucu-home-search-query">Search UCU Scholar undergraduate research</label>
+      <input id="ucu-home-search-query" class="form-control" type="search" name="query" placeholder="Search UCU Scholar undergraduate research ...">
       <button class="btn" type="submit">
         <i class="fas fa-search" aria-hidden="true"></i>
         <span>Search</span>
