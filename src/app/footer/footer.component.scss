@@ -20,12 +20,20 @@
     padding: 1.35rem clamp(0.9rem, 2.5vw, 3rem) 1.5rem;
   }
 
-  .scholar-footer-brand img {
+  .scholar-footer-logo {
+    background: #fff;
+    border-radius: 0.2rem;
     display: block;
-    filter: brightness(0) invert(1);
-    height: auto;
     margin-bottom: 0.7rem;
     max-width: 19rem;
+    padding: 0.35rem 0.45rem;
+    width: 100%;
+  }
+
+  .scholar-footer-brand img {
+    display: block;
+    height: auto;
+    max-width: 100%;
     width: 100%;
   }
 
