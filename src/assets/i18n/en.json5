@@ -2173,6 +2173,10 @@
   "info.open-access.title": "UCU Scholar undergraduate research open access policy",
   "info.cc-by-4": "CC BY 4.0 policy",
   "info.cc-by-4.title": "CC BY 4.0 policy for UCU Scholar undergraduate research",
+  "info.linked-data": "Linked Data guide",
+  "info.linked-data.title": "UCU Scholar RDF and Linked Data access guide",
+  "info.harvester-guidance": "Harvester guidance",
+  "info.harvester-guidance.title": "UCU Scholar SPARQL harvester guidance policy",
 
   "forgot-email.form.header": "Forgot Password",
 

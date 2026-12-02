@@ -1,0 +1,70 @@
+<div class="container"><article class="policy-content">
+  <h1>UCU Scholar RDF and Linked Data access guide</h1>
+  <p class="policy-meta"><strong>Audience:</strong> undergraduate researchers, supervisors, developers, libraries, and external institutions. <strong>Last updated:</strong> December 2026.</p>
+  <p>UCU Scholar is Uganda Christian University’s undergraduate research repository. Its public Linked Data service makes approved undergraduate research metadata available in structured, machine-readable formats so that applications can describe and connect student authors, research outputs, departments, supervisors where appropriate, subjects, and related resources.</p>
+
+  <h2>Access points</h2>
+  <ul>
+    <li><strong>Repository home:</strong> <a href="https://scholar.ucu.ac.ug" target="_blank" rel="noopener noreferrer">https://scholar.ucu.ac.ug</a></li>
+    <li><strong>Public SPARQL endpoint:</strong> <a href="https://scholar.ucu.ac.ug/fuseki/query" target="_blank" rel="noopener noreferrer">https://scholar.ucu.ac.ug/fuseki/query</a></li>
+  </ul>
+  <p>The endpoint is for public metadata. It does not grant access to embargoed, restricted, confidential, assessment-only, or otherwise non-public files.</p>
+
+  <h2>Getting started with SPARQL</h2>
+  <p>SPARQL is the standard query language for RDF. It retrieves patterns in metadata rather than only matching keywords. You may test queries in a SPARQL client such as YasGUI or from your own application.</p>
+  <h3>Find research outputs with titles</h3>
+  <pre><code>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+SELECT ?resource ?title
+WHERE {
+  ?resource dcterms:title ?title .
+}
+LIMIT 25</code></pre>
+  <h3>Search for work by an author</h3>
+  <pre><code>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+SELECT ?resource ?title ?author
+WHERE {
+  ?resource dcterms:creator ?author ;
+            dcterms:title ?title .
+  FILTER(CONTAINS(LCASE(STR(?author)), "student name"))
+}
+LIMIT 25</code></pre>
+  <p>Replace <code>student name</code> with the author name as recorded in UCU Scholar. Use a specific name or additional filters to avoid broad queries.</p>
+  <h3>Retrieve an item graph</h3>
+  <pre><code>DESCRIBE &lt;https://scholar.ucu.ac.ug/handle/20.500.12345/100&gt;</code></pre>
+  <p>Replace the example Handle URL with the permanent landing-page URL for the item you need.</p>
+
+  <h2>Programmatic access</h2>
+  <p>Use HTTPS and request an appropriate representation. The example below requests tabular results in SPARQL JSON.</p>
+  <pre><code>import requests
+
+endpoint = "https://scholar.ucu.ac.ug/fuseki/query"
+query = """
+PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+SELECT ?resource ?title WHERE {
+  ?resource dcterms:title ?title .
+} LIMIT 10
+"""
+
+response = requests.get(
+    endpoint,
+    params={"query": query},
+    headers={"Accept": "application/sparql-results+json"},
+    timeout=60,
+)
+response.raise_for_status()
+for result in response.json()["results"]["bindings"]:
+    print(result["title"]["value"])</code></pre>
+  <p>For RDF graphs, use a <code>CONSTRUCT</code> query and request <code>text/turtle</code>. RDF/XML is also available through <code>application/rdf+xml</code> where supported.</p>
+
+  <h2>Responsible use</h2>
+  <ul>
+    <li>Use targeted queries with <code>LIMIT</code>, selective patterns, and filters; do not request the entire dataset in one operation.</li>
+    <li>Use incremental harvesting where possible and identify your service in a meaningful User-Agent header.</li>
+    <li>Respect the rate, concurrency, pagination, error-handling, attribution, and rights requirements in the <a href="/info/harvester-guidance">Harvester Guidance Policy</a>.</li>
+    <li>Cite UCU Scholar when presenting or redistributing metadata, and preserve author, source, and rights information.</li>
+    <li>Check every item’s licence and access statement before linking to, downloading, or reusing an attached file.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>For a high-volume project, an integration question, or a technical problem, contact the UCU Library Systems Team through the <a href="/info/feedback">feedback form</a> before running a large extraction.</p>
+</article></div>

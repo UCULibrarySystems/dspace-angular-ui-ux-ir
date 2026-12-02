@@ -31,6 +31,8 @@ import { ThemedDataComponent } from './data/themed-data.component';
 import { ThemedDepositComponent } from './deposit/themed-deposit.component';
 import { ThemedEndUserAgreementComponent } from './end-user-agreement/themed-end-user-agreement.component';
 import { ThemedFeedbackComponent } from './feedback/themed-feedback.component';
+import { HarvesterGuidanceComponent } from './harvester-guidance/harvester-guidance.component';
+import { LinkedDataGuideComponent } from './linked-data/linked-data-guide.component';
 import { ThemedNoticeComponent } from './notice/themed-notice.component';
 import { OpenAccessComponent } from './open-access/open-access.component';
 import { NotifyInfoComponent } from './notify-info/notify-info.component';
@@ -122,6 +124,18 @@ export const ROUTES: Routes = [
     component: CcBy4Component,
     resolve: { breadcrumb: i18nBreadcrumbResolver },
     data: { title: 'info.cc-by-4.title', breadcrumbKey: 'info.cc-by-4' },
+  },
+  {
+    path: 'linked-data',
+    component: LinkedDataGuideComponent,
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    data: { title: 'info.linked-data.title', breadcrumbKey: 'info.linked-data' },
+  },
+  {
+    path: 'harvester-guidance',
+    component: HarvesterGuidanceComponent,
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    data: { title: 'info.harvester-guidance.title', breadcrumbKey: 'info.harvester-guidance' },
   },
   {
     path: ACCESSIBILITY_SETTINGS_PATH,

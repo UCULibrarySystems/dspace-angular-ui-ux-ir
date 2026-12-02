@@ -1,0 +1,42 @@
+<div class="container"><article class="policy-content">
+  <h1>UCU Scholar SPARQL harvester guidance policy</h1>
+  <p class="policy-meta"><strong>Policy owner:</strong> Uganda Christian University Libraries and Archives. <strong>Last updated:</strong> December 2026.</p>
+  <p>This policy sets the technical and ethical requirements for external institutions, aggregators, researchers, and automated systems that retrieve public metadata from UCU Scholar, Uganda Christian University’s undergraduate research repository, through its SPARQL endpoint. It protects service availability, student-research metadata integrity, and applicable rights and privacy interests.</p>
+
+  <h2>Scope and endpoint</h2>
+  <p>All SPARQL harvesting must use <a href="https://scholar.ucu.ac.ug/fuseki/query" target="_blank" rel="noopener noreferrer">https://scholar.ucu.ac.ug/fuseki/query</a> over HTTPS. The endpoint provides public metadata only. Attempts to use update, data, administrative, restricted, embargoed, or internal endpoints, including paths such as <code>/update</code> or <code>/data</code>, are not permitted.</p>
+  <p>Both HTTP GET and POST may be supported. Harvesters should use POST for complex or long queries to avoid URL-length limits.</p>
+
+  <h2>Formats and query design</h2>
+  <ul>
+    <li><code>application/sparql-results+json</code> for tabular <code>SELECT</code> or <code>ASK</code> results;</li>
+    <li><code>text/turtle</code> for RDF graph serialisation from <code>CONSTRUCT</code> queries; and</li>
+    <li><code>application/rdf+xml</code> for RDF/XML where required.</li>
+  </ul>
+  <p>Queries must be selective. Use <code>LIMIT</code>, <code>OFFSET</code> or another stable incremental strategy, and filters or named patterns that match the stated purpose. A single request must not exceed 1,000 results. Harvesters must not attempt to download the entire repository in one query.</p>
+
+  <h2>Large and incremental harvesting</h2>
+  <p>Large-scale extraction, an initial full harvest, or a long-running integration must be agreed in advance with the UCU Library Systems Team. The team may propose a scheduled off-peak window, an incremental method, an alternative public interface, or a supplied export where that better protects service availability.</p>
+  <p>Metadata changes are synchronised to the RDF store through an event-driven process. Harvesters should check for updates regularly but must not assume that every repository change is reflected in real time.</p>
+
+  <h2>Performance and stability</h2>
+  <ul>
+    <li>Maintain a minimum delay of <strong>two seconds</strong> between consecutive requests.</li>
+    <li>Use no more than <strong>three simultaneous connections</strong> from one IP address.</li>
+    <li>Set a client timeout of at least <strong>60 seconds</strong>.</li>
+    <li>On HTTP <code>429</code> or <code>503</code>, stop repeated retries and use exponential backoff before retrying.</li>
+    <li>Stop and contact UCU Library Systems if persistent errors occur.</li>
+  </ul>
+  <p>Failure to follow these requirements may result in temporary or permanent blocking of the source IP address, proportionate to the impact and after reasonable investigation where practical.</p>
+
+  <h2>Data integrity, rights, and attribution</h2>
+  <p>Harvesters are responsible for validating harvested metadata and for representing it accurately. UCU Scholar metadata is supplied as-is; the service cannot guarantee that every record is complete or free from human-entry errors.</p>
+  <p>Any public display or redistribution of harvested metadata must acknowledge: <em>“Data sourced from UCU Scholar, Uganda Christian University Undergraduate Research Repository.”</em> Harvesters must preserve provenance, author attribution, Handle or other persistent identifiers, and displayed rights or access information where available.</p>
+  <p>Metadata availability does not grant a licence to the full-text files it describes. Underlying documents, datasets, images, and other outputs remain subject to their item-level copyright, licence, access, ethical, confidentiality, and embargo conditions. Harvesters must not imply that a file is openly accessible or reusable when those conditions do not allow it.</p>
+
+  <h2>Privacy and prohibited conduct</h2>
+  <p>Harvesters must not use metadata to expose personal, confidential, or restricted information; bypass access controls; probe for non-public resources; impair service availability; or misrepresent UCU, student authors, supervisors, departments, or research outputs. Applicable Ugandan law, including data-protection and copyright law, continues to apply.</p>
+
+  <h2>Contact and support</h2>
+  <p>For high-volume access, integration planning, or technical issues, contact the UCU Library Systems Team through the <a href="/info/feedback">feedback form</a> or the University Library website at <a href="https://library.ucu.ac.ug" target="_blank" rel="noopener noreferrer">library.ucu.ac.ug</a>.</p>
+</article></div>
