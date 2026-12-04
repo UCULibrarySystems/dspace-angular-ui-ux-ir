@@ -88,7 +88,7 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
     }
     const header = Object.keys(this.report.points[0].values)[0];
     return this.report.points.map((point) => ({
-      label: point.label,
+      label: point.label ?? '',
       value: Number(point.values[header]) || 0,
     }));
   }

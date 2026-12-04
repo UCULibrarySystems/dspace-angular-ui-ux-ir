@@ -32,6 +32,12 @@ describe('StatisticsChartComponent', () => {
   });
 
   it('limits chart categories and indicates when the table contains more data', () => {
+    const canvasContainer = fixture.nativeElement.querySelector('.statistics-chart__canvas') as HTMLElement;
+    canvasContainer.style.maxWidth = 'none';
+    canvasContainer.style.width = '1000px';
+    component.onWindowResize();
+    fixture.detectChanges();
+
     expect(component.visiblePointCount).toBe(10);
     expect(component.hasMoreData).toBeTrue();
     expect(fixture.nativeElement.textContent).toContain('Showing 10 values in the chart');
