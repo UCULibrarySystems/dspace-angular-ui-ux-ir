@@ -156,9 +156,10 @@ describe('SiteStatisticsPageComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Uganda');
   });
 
-  it('should show the OpenAlex harvesting guidance on site statistics', () => {
-    expect(fixture.nativeElement.textContent).toContain('How OpenAlex indexes UCU repository records');
-    expect(fixture.nativeElement.querySelector('a[href="https://openalex.org/sources/S7407122742"]')).toBeTruthy();
+  it('should keep OpenAlex guidance hidden until Scholar harvesting is confirmed', () => {
+    expect(fixture.nativeElement.textContent).not.toContain('How OpenAlex indexes UCU repository records');
+    expect(fixture.nativeElement.querySelector('a[href="https://openalex.org/sources/S7407122742"]')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Visitor country, city, and region reports');
   });
 
   it('should keep monthly statistics visible with month and year labels', () => {

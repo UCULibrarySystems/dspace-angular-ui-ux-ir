@@ -43,7 +43,7 @@ export class SiteStatisticsPageComponent extends StatisticsPageDirective<Site> {
     'TopCityViews',
   ];
 
-  showOpenAlexGuidance = true;
+  showOpenAlexGuidance = false;
 
   constructor(protected siteService: SiteDataService) {
     super();
