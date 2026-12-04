@@ -37,9 +37,10 @@
 .ucu-hero-panel {
   background: rgba(11, 61, 145, .85);
   color: #fff;
+  max-width: 50%;
   max-height: 20rem;
   overflow: auto;
-  width: 100%;
+  width: 50%;
 }
 
 .ucu-hero-panel-heading {
@@ -130,8 +131,20 @@
 }
 
 @media (max-width: 767.98px) {
+  .ucu-hero-panel {
+    max-width: none;
+    width: 100%;
+  }
+
   .ucu-guide-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .ucu-hero-panel {
+    max-width: 65%;
+    width: 65%;
   }
 }
 

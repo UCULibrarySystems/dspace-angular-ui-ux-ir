@@ -117,4 +117,8 @@ export abstract class StatisticsPageDirective<T extends DSpaceObject> implements
   selectReport(report: UsageReport): void {
     this.selectedReportId = report.id;
   }
+
+  getReportStatus(_reportId: string): { kind: string; statusCode?: number } | undefined {
+    return undefined;
+  }
 }

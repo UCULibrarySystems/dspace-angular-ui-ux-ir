@@ -21,7 +21,7 @@
         <span class="statistics-report-nav__label">Choose a report</span>
         <div class="statistics-report-nav__buttons" role="tablist">
           @for (report of reports; track report.id) {
-            @if (report.points.length > 0) {
+            @if (report.points.length > 0 || getReportStatus(report.id)) {
               <button type="button" role="tab" [attr.aria-selected]="selectedReportId === report.id" [class.active]="selectedReportId === report.id" (click)="selectReport(report)">
                 {{ 'statistics.table.title.' + report.reportType | translate }}
               </button>
@@ -35,6 +35,20 @@
           [hidden]="selectedReportId !== report.id"
           class="m-2 {{ report.id }}">
         </ds-statistics-table>
+      @if (report.points.length === 0 && selectedReportId === report.id) {
+        <div class="statistics-report-status m-2" role="status">
+          @if (getReportStatus(report.id)?.kind === 'not-configured') {
+            {{ 'statistics.report.not-configured' | translate }}
+          } @else if (getReportStatus(report.id)?.kind === 'failed') {
+            {{ 'statistics.report.failed' | translate }}
+            @if (getReportStatus(report.id)?.statusCode; as statusCode) {
+              (HTTP {{ statusCode }})
+            }
+          } @else {
+            {{ 'statistics.table.no-data' | translate }}
+          }
+        </div>
+      }
       }
       @if ((hasData$ | async) !== true) {
         <div>

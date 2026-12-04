@@ -13,6 +13,8 @@ import {
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
+import { RemoteData } from '@dspace/core/data/remote-data';
+import { RequestEntryState } from '@dspace/core/data/request-entry-state.model';
 import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { Site } from '@dspace/core/shared/site.model';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
@@ -28,8 +30,7 @@ describe('SiteStatisticsPageComponent', () => {
   let component: SiteStatisticsPageComponent;
   let de: DebugElement;
   let fixture: ComponentFixture<SiteStatisticsPageComponent>;
-  let searchStatisticsSpy: jasmine.Spy;
-  let getStatisticSpy: jasmine.Spy;
+  let findByIdSpy: jasmine.Spy;
 
   beforeEach(waitForAsync(() => {
 
@@ -39,52 +40,32 @@ describe('SiteStatisticsPageComponent', () => {
     const router = {
     };
 
-    searchStatisticsSpy = jasmine.createSpy('searchStatistics').and.returnValue(of([
-        Object.assign(
-          new UsageReport(), {
-            id: `site_id-TotalVisits-report`,
-            reportType: 'TotalVisits',
-            points: [],
-          },
-        ),
-        ...['TopRegions', 'TopCountries', 'TopCities'].map((reportType) => Object.assign(
-          new UsageReport(), {
-            id: `site_id-${reportType}-report`,
-            reportType,
-            points: [
-              {
-                id: 'uganda',
-                label: 'Uganda',
-                type: 'string',
-                values: { views: 4 },
-              },
-            ],
-          },
-        )),
-      ]));
-    getStatisticSpy = jasmine.createSpy('getStatistic').and.returnValue(of(
-      Object.assign(new UsageReport(), {
-        id: 'site_id-TotalVisitsPerMonth-report',
-        reportType: 'TotalVisitsPerMonth',
-        points: [
-          {
-            id: 'May_2026',
-            label: 'May 2026',
-            type: 'date',
-            values: { views: 4 },
-          },
-          {
-            id: 'November_2026',
-            label: 'November 2026',
-            type: 'date',
-            values: { views: 8 },
-          },
-        ],
-      }),
-    ));
+    findByIdSpy = jasmine.createSpy('findById').and.callFake((id: string) => {
+      const reportType = id.slice('site_id_'.length);
+      if (reportType === 'TotalDownloads' || reportType === 'TopContinents') {
+        return of(new RemoteData(0, 0, 0, RequestEntryState.Error, 'Not found', undefined, 404));
+      }
+
+      const points = reportType === 'TotalVisits'
+        ? [{ id: 'item-1', label: 'Research item one', type: 'item', values: { views: 12 } }]
+        : reportType === 'TotalVisitsPerMonth'
+        ? [
+          { id: 'May_2026', label: 'May 2026', type: 'date', values: { views: 4 } },
+          { id: 'November_2026', label: 'November 2026', type: 'date', values: { views: 8 } },
+        ]
+        : reportType === 'TopCountries'
+          ? [{ id: 'uganda', label: 'Uganda', type: 'string', values: { views: 4 } }]
+          : [{ id: 'kampala', label: 'Kampala', type: 'string', values: { views: 3 } }];
+      const report = Object.assign(new UsageReport(), {
+        id,
+        reportType,
+        points,
+      });
+
+      return of(new RemoteData(0, 0, 0, RequestEntryState.Success, undefined, report, 200));
+    });
     const usageReportService = {
-      searchStatistics: searchStatisticsSpy,
-      getStatistic: getStatisticSpy,
+      findById: findByIdSpy,
     };
 
     const nameService = {
@@ -144,16 +125,36 @@ describe('SiteStatisticsPageComponent', () => {
   });
 
   it('should show a statistics table for each usage report', () => {
-    expect(de.query(By.css('ds-statistics-table.site_id-TotalVisits-report')).nativeElement)
+    expect(de.query(By.css('ds-statistics-table.site_id_TotalVisits')).nativeElement)
       .toBeTruthy();
   });
 
   it('should load and display Solr-backed location reports', () => {
-    expect(searchStatisticsSpy).toHaveBeenCalledWith('test_site_link', 0, 100);
-    expect(de.query(By.css('ds-statistics-table.site_id-TopRegions-report')).nativeElement).toBeTruthy();
-    expect(de.query(By.css('ds-statistics-table.site_id-TopCountries-report')).nativeElement).toBeTruthy();
-    expect(de.query(By.css('ds-statistics-table.site_id-TopCities-report')).nativeElement).toBeTruthy();
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TopCountries');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TopCities');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TopRegions');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TopRegionViews');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TopCityViews');
+    expect(de.query(By.css('ds-statistics-table.site_id_TopCountries')).nativeElement).toBeTruthy();
+    expect(de.query(By.css('ds-statistics-table.site_id_TopCities')).nativeElement).toBeTruthy();
     expect(fixture.nativeElement.textContent).toContain('Uganda');
+    expect(fixture.nativeElement.textContent).toContain('Kampala');
+  });
+
+  it('should show requested report tabs and explain reports missing from the backend', () => {
+    const reportTabs = Array.from(fixture.nativeElement.querySelectorAll('button[role="tab"]')) as HTMLButtonElement[];
+    const tabText = reportTabs.map((tab) => tab.textContent).join(' ');
+
+    expect(tabText).toContain('TotalDownloads');
+    expect(tabText).toContain('TopContinents');
+
+    const downloadsTab = reportTabs.find((tab) => tab.textContent.includes('TotalDownloads'));
+    expect(downloadsTab).toBeDefined();
+    downloadsTab?.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.statistics-report-status').textContent)
+      .toContain('statistics.report.not-configured');
   });
 
   it('should show the OpenAlex harvesting guidance on site statistics', () => {
@@ -162,11 +163,11 @@ describe('SiteStatisticsPageComponent', () => {
   });
 
   it('should keep monthly statistics visible with month and year labels', () => {
-    const monthlyTable = de.query(By.css('ds-statistics-table.site_id-TotalVisitsPerMonth-report'));
+    const monthlyTable = de.query(By.css('ds-statistics-table.site_id_TotalVisitsPerMonth'));
 
     expect(monthlyTable.nativeElement.textContent).toContain('May 2026');
     expect(monthlyTable.nativeElement.textContent).toContain('November 2026');
-    expect(searchStatisticsSpy).toHaveBeenCalledTimes(1);
-    expect(getStatisticSpy).toHaveBeenCalledWith('site_id', 'TotalVisitsPerMonth');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TotalVisits');
+    expect(findByIdSpy).toHaveBeenCalledWith('site_id_TotalVisitsPerMonth');
   });
 });

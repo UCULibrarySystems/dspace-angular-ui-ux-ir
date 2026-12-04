@@ -6,4 +6,5 @@ button:hover, button:focus-visible, button.active { background: #0b3d91; border-
 .statistics-chart__download { background: #d93c72; border-color: #d93c72; color: #fff; }
 .statistics-chart__canvas { max-width: 100%; overflow-x: auto; }
 canvas { display: block; max-width: 100%; }
+.statistics-chart__note { color: #526170; font-size: .875rem; margin: .25rem 0 0; }
 @media (max-width: 575.98px) { .statistics-chart__toolbar { align-items: stretch; flex-direction: column; } .statistics-chart__download { align-self: flex-start; } }
