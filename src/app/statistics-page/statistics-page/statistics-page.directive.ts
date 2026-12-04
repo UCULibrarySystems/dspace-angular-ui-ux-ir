@@ -55,6 +55,9 @@ export abstract class StatisticsPageDirective<T extends DSpaceObject> implements
   /** The report currently displayed in the compact statistics workspace. */
   selectedReportId: string;
 
+  /** Whether to show repository-wide OpenAlex guidance on this statistics page. */
+  showOpenAlexGuidance = false;
+
   protected route = inject(ActivatedRoute);
   protected router = inject(Router);
   protected usageReportService = inject(UsageReportDataService);

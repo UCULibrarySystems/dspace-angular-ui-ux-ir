@@ -45,4 +45,56 @@
 
   </ng-container>
 
+  @if (showOpenAlexGuidance) {
+    <section class="openalex-guidance mt-5 mb-4" aria-labelledby="openalex-guidance-heading">
+      <h2 id="openalex-guidance-heading">How OpenAlex indexes UCU repository records</h2>
+      <p>
+        OpenAlex lists the Uganda Christian University Digital Institutional Repository as a repository source.
+        For repositories with a registered endpoint, OpenAlex uses OAI-PMH to collect Dublin Core records; registered
+        endpoints are checked daily, with incremental updates after the first harvest of the back catalogue. A
+        source listing by itself does not confirm that UCU's endpoint is currently registered or being harvested.
+      </p>
+      <p>
+        A harvested repository record may be matched by DOI, or by title and author when no DOI is available, to an
+        existing OpenAlex work. In that case the UCU copy is recorded as a location on that work. An unmatched record
+        may become a new work. Therefore, the number of records in UCU's repository and the number of works attributed
+        to its OpenAlex source are not expected to be identical.
+      </p>
+      <p>
+        OpenAlex uses its indexed work metadata and relationships to power discovery and aggregate measures such as
+        works and citations. It determines matching, attribution, and update timing; these are third-party index
+        results, not a live count of UCU's local records or a substitute for repository statistics.
+      </p>
+      <ul>
+        <li>
+          <a href="https://openalex.org/sources/S7407122742" target="_blank" rel="noopener noreferrer">
+            View the UCU repository source and its current OpenAlex metrics
+          </a>
+        </li>
+        <li>
+          <a href="https://help.openalex.org/data/sources/repositories/" target="_blank" rel="noopener noreferrer">
+            OpenAlex: repository harvesting and record matching
+          </a>
+        </li>
+        <li>
+          <a href="https://help.openalex.org/how-to/repositories/" target="_blank" rel="noopener noreferrer">
+            OpenAlex: repository manager guidance
+          </a>
+        </li>
+      </ul>
+      <p>
+        To improve matching, maintain a publicly reachable OAI-PMH endpoint and accurate Dublin Core metadata,
+        especially the work title, creator names, and the publisher-assigned DOI in <code>dc:identifier</code>.
+        UCU repository managers should review the source's Harvest tab to confirm whether an endpoint is on file and
+        check its status and harvested-record history. If no endpoint is listed, use the linked OpenAlex repository
+        manager guidance to request registration.
+      </p>
+      <p class="small text-muted mb-0">
+        Visitor country, city, and region reports elsewhere on this page are approximate usage analytics inferred
+        from network addresses and grouped by the DSpace/Solr statistics service. They are not the location of
+        research content or UCU authors.
+      </p>
+    </section>
+  }
+
 </div>

@@ -47,6 +47,20 @@ describe('SiteStatisticsPageComponent', () => {
             points: [],
           },
         ),
+        ...['TopRegions', 'TopCountries', 'TopCities'].map((reportType) => Object.assign(
+          new UsageReport(), {
+            id: `site_id-${reportType}-report`,
+            reportType,
+            points: [
+              {
+                id: 'uganda',
+                label: 'Uganda',
+                type: 'string',
+                values: { views: 4 },
+              },
+            ],
+          },
+        )),
       ]));
     getStatisticSpy = jasmine.createSpy('getStatistic').and.returnValue(of(
       Object.assign(new UsageReport(), {
@@ -132,6 +146,19 @@ describe('SiteStatisticsPageComponent', () => {
   it('should show a statistics table for each usage report', () => {
     expect(de.query(By.css('ds-statistics-table.site_id-TotalVisits-report')).nativeElement)
       .toBeTruthy();
+  });
+
+  it('should load and display Solr-backed location reports', () => {
+    expect(searchStatisticsSpy).toHaveBeenCalledWith('test_site_link', 0, 100);
+    expect(de.query(By.css('ds-statistics-table.site_id-TopRegions-report')).nativeElement).toBeTruthy();
+    expect(de.query(By.css('ds-statistics-table.site_id-TopCountries-report')).nativeElement).toBeTruthy();
+    expect(de.query(By.css('ds-statistics-table.site_id-TopCities-report')).nativeElement).toBeTruthy();
+    expect(fixture.nativeElement.textContent).toContain('Uganda');
+  });
+
+  it('should show the OpenAlex harvesting guidance on site statistics', () => {
+    expect(fixture.nativeElement.textContent).toContain('How OpenAlex indexes UCU repository records');
+    expect(fixture.nativeElement.querySelector('a[href="https://openalex.org/sources/S7407122742"]')).toBeTruthy();
   });
 
   it('should keep monthly statistics visible with month and year labels', () => {

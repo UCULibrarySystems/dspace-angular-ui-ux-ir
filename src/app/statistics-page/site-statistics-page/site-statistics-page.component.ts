@@ -36,7 +36,14 @@ export class SiteStatisticsPageComponent extends StatisticsPageDirective<Site> {
    */
   types: string[] = [
     'TotalVisits',
+    'TopCountries',
+    'TopCities',
+    'TopRegions',
+    'TopRegionViews',
+    'TopCityViews',
   ];
+
+  showOpenAlexGuidance = true;
 
   constructor(protected siteService: SiteDataService) {
     super();
@@ -50,7 +57,7 @@ export class SiteStatisticsPageComponent extends StatisticsPageDirective<Site> {
     return this.scope$.pipe(
       switchMap((scope) =>
         combineLatest({
-          reports: this.usageReportService.searchStatistics(scope._links.self.href, 0, 10),
+          reports: this.usageReportService.searchStatistics(scope._links.self.href, 0, 100),
           monthlyReport: this.usageReportService.getStatistic(scope.id, 'TotalVisitsPerMonth'),
         }).pipe(
           map(({ reports, monthlyReport }) => [
