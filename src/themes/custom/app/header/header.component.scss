@@ -97,6 +97,21 @@
     }
   }
 
+  .research-metrics-link {
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      text-decoration-thickness: 2px;
+    }
+  }
+
   .social-links {
     display: flex;
     align-items: center;
@@ -418,6 +433,10 @@
     }
 
     .utility-update {
+      display: none;
+    }
+
+    .research-metrics-link {
       display: none;
     }
 

@@ -138,6 +138,10 @@ describe('LogInComponent', () => {
       expect(loginContainers.length).toBe(2);
 
     });
+
+    it('should label password authentication as Admin login', () => {
+      expect(fixture.nativeElement.textContent).toContain('Admin login');
+    });
   });
 
 });

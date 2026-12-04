@@ -3783,7 +3783,7 @@
 
   "login.form.new-user": "New user? Click here to register.",
 
-  "login.form.oidc": "Log in with OIDC",
+  "login.form.oidc": "UCU Student & Staff login",
 
   "login.form.orcid": "Log in with ORCID",
 
@@ -5429,6 +5429,12 @@
   "statistics.table.title.TopCountries": "Top country views",
 
   "statistics.table.title.TopCities": "Top city views",
+
+  "statistics.table.title.TopRegions": "Top region views",
+
+  "statistics.table.title.TopRegionViews": "Top region views",
+
+  "statistics.table.title.TopCityViews": "Top city views",
 
   "statistics.table.header.views": "Views",
 
