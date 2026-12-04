@@ -15,18 +15,18 @@
   <h3>Find research outputs with titles</h3>
   <pre><code>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
 SELECT ?resource ?title
-WHERE {
+WHERE {{ '{' }}
   ?resource dcterms:title ?title .
-}
+{{ '}' }}
 LIMIT 25</code></pre>
   <h3>Search for work by an author</h3>
   <pre><code>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
 SELECT ?resource ?title ?author
-WHERE {
+WHERE {{ '{' }}
   ?resource dcterms:creator ?author ;
             dcterms:title ?title .
   FILTER(CONTAINS(LCASE(STR(?author)), "student name"))
-}
+{{ '}' }}
 LIMIT 25</code></pre>
   <p>Replace <code>student name</code> with the author name as recorded in UCU Scholar. Use a specific name or additional filters to avoid broad queries.</p>
   <h3>Retrieve an item graph</h3>
@@ -40,15 +40,15 @@ LIMIT 25</code></pre>
 endpoint = "https://scholar.ucu.ac.ug/fuseki/query"
 query = """
 PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
-SELECT ?resource ?title WHERE {
+SELECT ?resource ?title WHERE {{ '{' }}
   ?resource dcterms:title ?title .
-} LIMIT 10
+{{ '}' }} LIMIT 10
 """
 
 response = requests.get(
     endpoint,
-    params={"query": query},
-    headers={"Accept": "application/sparql-results+json"},
+    params={{ '{' }}"query": query{{ '}' }},
+    headers={{ '{' }}"Accept": "application/sparql-results+json"{{ '}' }},
     timeout=60,
 )
 response.raise_for_status()
