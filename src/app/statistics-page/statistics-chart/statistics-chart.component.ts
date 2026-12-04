@@ -2,8 +2,10 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  HostListener,
   Input,
   OnChanges,
+  OnDestroy,
   ViewChild,
 } from '@angular/core';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
@@ -20,23 +22,48 @@ interface ChartDatum {
   templateUrl: './statistics-chart.component.html',
   styleUrls: ['./statistics-chart.component.scss'],
 })
-export class StatisticsChartComponent implements AfterViewInit, OnChanges {
+export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() report: UsageReport;
   @ViewChild('chartCanvas') chartCanvas?: ElementRef<HTMLCanvasElement>;
 
   mode: ChartMode = 'bar';
   private canvasReady = false;
+  private resizeObserver?: ResizeObserver;
   private readonly colors = ['#0b3d91', '#d93c72', '#00a7a0', '#f2b134', '#5e60ce', '#ef8354', '#3d8b37', '#7653a6'];
 
   ngAfterViewInit(): void {
     this.canvasReady = true;
+    const container = this.chartCanvas?.nativeElement.parentElement;
+    if (container && typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.drawChart());
+      this.resizeObserver.observe(container);
+    }
     this.drawChart();
+  }
+
+  ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
   }
 
   ngOnChanges(): void {
     if (this.canvasReady) {
       this.drawChart();
     }
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (this.canvasReady) {
+      this.drawChart();
+    }
+  }
+
+  get visiblePointCount(): number {
+    return Math.min(this.chartData.length, this.maxVisiblePoints);
+  }
+
+  get hasMoreData(): boolean {
+    return this.visiblePointCount < this.chartData.length;
   }
 
   setMode(mode: ChartMode): void {
@@ -68,13 +95,13 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
 
   private drawChart(): void {
     const canvas = this.chartCanvas?.nativeElement;
-    const data = this.chartData;
+    const data = this.chartData.slice(0, this.maxVisiblePoints);
     if (!canvas || !data.length) {
       return;
     }
 
-    const cssWidth = Math.max(canvas.parentElement?.clientWidth || 720, 320);
-    const cssHeight = 360;
+    const cssWidth = Math.max(canvas.parentElement?.clientWidth || 720, 280);
+    const cssHeight = 420;
     const ratio = window.devicePixelRatio || 1;
     canvas.width = cssWidth * ratio;
     canvas.height = cssHeight * ratio;
@@ -98,11 +125,12 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
   }
 
   private drawCartesianChart(context: CanvasRenderingContext2D, data: ChartDatum[], width: number, height: number): void {
-    const padding = { top: 28, right: 24, bottom: 78, left: 56 };
-    const chartWidth = width - padding.left - padding.right;
-    const chartHeight = height - padding.top - padding.bottom;
     const maxValue = Math.max(...data.map(({ value }) => value), 1);
     context.font = '12px Arial, sans-serif';
+    const yAxisLabelWidth = context.measureText(this.formatNumber(maxValue)).width;
+    const padding = { top: 32, right: 24, bottom: 116, left: Math.max(56, yAxisLabelWidth + 20) };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
     context.strokeStyle = '#d9e1ea';
     context.fillStyle = '#4a5568';
 
@@ -113,7 +141,8 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
       context.moveTo(padding.left, y);
       context.lineTo(width - padding.right, y);
       context.stroke();
-      context.fillText(String(value), 8, y + 4);
+      context.textAlign = 'right';
+      context.fillText(this.formatNumber(value), padding.left - 8, y + 4);
     }
 
     const slotWidth = chartWidth / data.length;
@@ -130,7 +159,7 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
         context.fillRect(x - barWidth / 2, y, barWidth, padding.top + chartHeight - y);
         context.fillStyle = '#203040';
         context.textAlign = 'center';
-        context.fillText(String(value), x, y - 7);
+        context.fillText(this.formatNumber(value), x, y - 8);
         context.fillStyle = '#0b3d91';
       });
     } else {
@@ -146,28 +175,30 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
         context.fill();
         context.fillStyle = '#203040';
         context.textAlign = 'center';
-        context.fillText(String(value), x, y - 9);
+        context.fillText(this.formatNumber(value), x, y - 9);
       });
     }
 
     context.fillStyle = '#4a5568';
     points.forEach(({ x, label }) => {
       context.save();
-      context.translate(x, height - padding.bottom + 14);
-      context.rotate(-Math.PI / 5);
+      context.translate(x, height - padding.bottom + 12);
+      context.rotate(-Math.PI / 4);
       context.textAlign = 'right';
-      context.fillText(this.truncate(label, 20), 0, 0);
+      context.fillText(this.truncate(label, width < 480 ? 10 : 14), 0, 0);
       context.restore();
     });
   }
 
   private drawPieChart(context: CanvasRenderingContext2D, data: ChartDatum[], width: number, height: number): void {
     const total = data.reduce((sum, datum) => sum + datum.value, 0) || 1;
-    const radius = Math.min(width * 0.22, height * 0.3);
-    const centerX = width * 0.3;
-    const centerY = height * 0.48;
+    const radius = Math.min(width * 0.2, height * 0.32);
+    const centerX = width * 0.27;
+    const centerY = height * 0.5;
+    const legendX = width * 0.54;
+    const legendWidth = width - legendX - 12;
     let angle = -Math.PI / 2;
-    context.font = '12px Arial, sans-serif';
+    context.font = '11px Arial, sans-serif';
 
     data.forEach((datum, index) => {
       const slice = (datum.value / total) * Math.PI * 2;
@@ -181,13 +212,26 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges {
     });
 
     data.forEach((datum, index) => {
-      const y = 38 + index * 28;
+      const y = 38 + index * 34;
       context.fillStyle = this.colors[index % this.colors.length];
-      context.fillRect(width * 0.61, y - 10, 12, 12);
+      context.fillRect(legendX, y - 10, 12, 12);
       context.fillStyle = '#203040';
       context.textAlign = 'left';
-      context.fillText(`${this.truncate(datum.label, 26)} (${datum.value})`, width * 0.61 + 19, y);
+      context.fillText(
+        `${this.truncate(datum.label, Math.max(8, Math.floor(legendWidth / 6.5)))} (${this.formatNumber(datum.value)})`,
+        legendX + 19,
+        y,
+      );
     });
+  }
+
+  private get maxVisiblePoints(): number {
+    const width = this.chartCanvas?.nativeElement.parentElement?.clientWidth || 720;
+    return width < 480 ? 5 : width < 768 ? 7 : 10;
+  }
+
+  private formatNumber(value: number): string {
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(value);
   }
 
   private truncate(value: string, limit: number): string {

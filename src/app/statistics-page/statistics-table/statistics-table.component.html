@@ -5,32 +5,34 @@
       {{ 'statistics.table.title.' + report.reportType | translate }}
     </h2>
     <ds-statistics-chart [report]="report"></ds-statistics-chart>
-    <table class="table table-striped" [attr.data-test]="report.reportType">
-      <tbody>
-        <tr>
-          <td></td>
-          @for (header of headers; track header) {
-            <th scope="col"
-              class="{{header}}-header">
-              {{ 'statistics.table.header.' + header | translate  }}
-            </th>
-          }
-        </tr>
-        @for (point of report.points; track point) {
-          <tr
-            class="{{point.id}}-data">
-            <th scope="row" data-test="statistics-label">
-              {{ point.label }}
-            </th>
+    <div class="table-responsive">
+      <table class="table table-striped" [attr.data-test]="report.reportType">
+        <tbody>
+          <tr>
+            <td></td>
             @for (header of headers; track header) {
-              <td
-                class="{{point.id}}-{{header}}-data">
-                {{ point.values[header] }}
-              </td>
+              <th scope="col"
+                class="{{header}}-header">
+                {{ 'statistics.table.header.' + header | translate  }}
+              </th>
             }
           </tr>
-        }
-      </tbody>
-    </table>
+          @for (point of report.points; track point) {
+            <tr
+              class="{{point.id}}-data">
+              <th scope="row" data-test="statistics-label">
+                {{ point.label }}
+              </th>
+              @for (header of headers; track header) {
+                <td
+                  class="{{point.id}}-{{header}}-data">
+                  {{ point.values[header] }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 }

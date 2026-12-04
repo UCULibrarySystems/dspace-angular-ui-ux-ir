@@ -1,8 +1,15 @@
-th, td {
+th,
+td {
   padding: 0.5rem;
 }
 
+th[scope='row'] {
+  min-width: 12rem;
+}
+
 td {
-  width: 50px;
-  max-width: 50px;
+  font-variant-numeric: tabular-nums;
+  min-width: 5rem;
+  text-align: right;
+  white-space: nowrap;
 }

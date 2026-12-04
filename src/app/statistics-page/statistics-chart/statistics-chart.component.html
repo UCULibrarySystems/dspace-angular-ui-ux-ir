@@ -8,4 +8,9 @@
     <button class="statistics-chart__download" type="button" (click)="downloadPng()"><i class="fas fa-download" aria-hidden="true"></i> Download PNG</button>
   </div>
   <div class="statistics-chart__canvas"><canvas #chartCanvas></canvas></div>
+  @if (hasMoreData) {
+    <p class="statistics-chart__note">
+      Showing {{ visiblePointCount }} values in the chart; the table below contains the full report.
+    </p>
+  }
 </section>

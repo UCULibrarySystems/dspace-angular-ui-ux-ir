@@ -5429,11 +5429,17 @@
 
   "statistics.table.title.TotalVisitsPerMonth": "Total visits per month",
 
-  "statistics.table.title.TotalDownloads": "File Visits",
+  "statistics.table.title.TotalDownloads": "Total downloads",
 
-  "statistics.table.title.TopCountries": "Top country views",
+  "statistics.table.title.TopCountries": "Top countries",
 
-  "statistics.table.title.TopCities": "Top city views",
+  "statistics.table.title.TopCities": "Top cities",
+
+  "statistics.table.title.TopContinents": "Top continents",
+
+  "statistics.report.not-configured": "This report is not configured in the statistics service yet.",
+
+  "statistics.report.failed": "The statistics service could not load this report.",
 
   "statistics.table.title.TopRegions": "Top region views",
 
