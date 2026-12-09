@@ -235,7 +235,7 @@ Site Administrators can update it from:
 /admin/edit-cms-metadata
 ```
 
-Select `dspace.cms.home-news`. The hero message panel is always expanded and is not a collapsible disclosure; it displays one CMS news story at a time. On desktop it occupies half of the available width and stays left-aligned; it expands to full width on phones. It automatically moves to the next story from right to left every eight seconds, while visitors can use the previous and next controls at any time. Keep the carousel in the base, custom, and DSpace fallback templates so the feature works regardless of the active theme. The fixed background image is maintained separately at `src/assets/custom/images/ucu-hero-bishop-tucker.jpg`.
+Select `dspace.cms.home-news`. The hero message panel is always expanded and is not a collapsible disclosure; it displays one CMS news story at a time. The custom theme enforces a half-width, left-aligned panel on desktop and tablet using the Bootstrap `w-50` utility and responsive component rules; it expands to full width on phones. It automatically moves to the next story from right to left every eight seconds, while visitors can use the previous and next controls at any time. Keep the carousel in the base, custom, and DSpace fallback templates so the feature works regardless of the active theme. The fixed background image is maintained separately at `src/assets/custom/images/ucu-hero-bishop-tucker.jpg`.
 
 Use the **Add news story** button to append a new story block for each active language. Each block uses this format:
 

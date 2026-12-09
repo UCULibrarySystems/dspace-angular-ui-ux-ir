@@ -59,7 +59,7 @@
   .ucu-hero-layout > .ucu-hero-panel {
     flex: 0 0 50%;
     max-width: 50%;
-    width: 50%;
+    width: 50% !important;
   }
 
   .ucu-hero-panel-content {
@@ -385,7 +385,7 @@
     .ucu-hero-layout > .ucu-hero-panel {
       flex-basis: 100%;
       max-width: none;
-      width: 100%;
+      width: 100% !important;
     }
 
     div.background-image-container {
@@ -451,9 +451,9 @@
     }
 
     .ucu-hero-layout > .ucu-hero-panel {
-      flex-basis: 65%;
-      max-width: 65%;
-      width: 65%;
+      flex-basis: 50%;
+      max-width: 50%;
+      width: 50% !important;
     }
 
     .ucu-discovery-section {
