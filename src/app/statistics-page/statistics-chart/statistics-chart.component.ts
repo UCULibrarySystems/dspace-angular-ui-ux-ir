@@ -27,6 +27,7 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
   @ViewChild('chartCanvas') chartCanvas?: ElementRef<HTMLCanvasElement>;
 
   mode: ChartMode = 'bar';
+  private currentPageIndex = 0;
   private canvasReady = false;
   private resizeObserver?: ResizeObserver;
   private readonly colors = ['#0b3d91', '#d93c72', '#00a7a0', '#f2b134', '#5e60ce', '#ef8354', '#3d8b37', '#7653a6'];
@@ -46,6 +47,7 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
   }
 
   ngOnChanges(): void {
+    this.currentPageIndex = 0;
     if (this.canvasReady) {
       this.drawChart();
     }
@@ -59,11 +61,41 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
   }
 
   get visiblePointCount(): number {
-    return Math.min(this.chartData.length, this.maxVisiblePoints);
+    return Math.min(this.maxVisiblePoints, Math.max(0, this.chartData.length - this.pageStartIndex));
   }
 
   get hasMoreData(): boolean {
-    return this.visiblePointCount < this.chartData.length;
+    return this.pageCount > 1;
+  }
+
+  get totalPointCount(): number {
+    return this.chartData.length;
+  }
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.chartData.length / this.maxVisiblePoints));
+  }
+
+  get currentPageNumber(): number {
+    return this.currentPageIndex + 1;
+  }
+
+  get pageRangeStart(): number {
+    return this.chartData.length ? this.pageStartIndex + 1 : 0;
+  }
+
+  get pageRangeEnd(): number {
+    return this.pageStartIndex + this.visiblePointCount;
+  }
+
+  previousPage(): void {
+    this.currentPageIndex = Math.max(0, this.currentPageIndex - 1);
+    this.drawChart();
+  }
+
+  nextPage(): void {
+    this.currentPageIndex = Math.min(this.pageCount - 1, this.currentPageIndex + 1);
+    this.drawChart();
   }
 
   setMode(mode: ChartMode): void {
@@ -95,7 +127,8 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
 
   private drawChart(): void {
     const canvas = this.chartCanvas?.nativeElement;
-    const data = this.chartData.slice(0, this.maxVisiblePoints);
+    this.currentPageIndex = Math.min(this.currentPageIndex, this.pageCount - 1);
+    const data = this.chartData.slice(this.pageStartIndex, this.pageStartIndex + this.maxVisiblePoints);
     if (!canvas || !data.length) {
       return;
     }
@@ -228,6 +261,10 @@ export class StatisticsChartComponent implements AfterViewInit, OnChanges, OnDes
   private get maxVisiblePoints(): number {
     const width = this.chartCanvas?.nativeElement.parentElement?.clientWidth || 720;
     return width < 480 ? 5 : width < 768 ? 7 : 10;
+  }
+
+  private get pageStartIndex(): number {
+    return this.currentPageIndex * this.maxVisiblePoints;
   }
 
   private formatNumber(value: number): string {
