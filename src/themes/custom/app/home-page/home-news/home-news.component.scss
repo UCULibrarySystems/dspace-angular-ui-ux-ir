@@ -56,6 +56,12 @@
     }
   }
 
+  .ucu-hero-layout > .ucu-hero-panel {
+    flex: 0 0 50%;
+    max-width: 50%;
+    width: 50%;
+  }
+
   .ucu-hero-panel-content {
     padding: 0.9rem 1rem 1rem;
 
@@ -370,9 +376,15 @@
     }
 
     .ucu-hero-panel {
-      max-width: none;
+      flex-basis: 100%;
       max-width: none;
       max-height: none;
+      width: 100%;
+    }
+
+    .ucu-hero-layout > .ucu-hero-panel {
+      flex-basis: 100%;
+      max-width: none;
       width: 100%;
     }
 
@@ -432,7 +444,14 @@
     }
 
     .ucu-hero-panel {
+      flex-basis: 65%;
       max-height: 18rem;
+      max-width: 65%;
+      width: 65%;
+    }
+
+    .ucu-hero-layout > .ucu-hero-panel {
+      flex-basis: 65%;
       max-width: 65%;
       width: 65%;
     }

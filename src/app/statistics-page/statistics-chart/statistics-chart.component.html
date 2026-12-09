@@ -9,8 +9,13 @@
   </div>
   <div class="statistics-chart__canvas"><canvas #chartCanvas></canvas></div>
   @if (hasMoreData) {
-    <p class="statistics-chart__note">
-      Showing {{ visiblePointCount }} values in the chart; the table below contains the full report.
-    </p>
+    <nav class="statistics-chart__pagination" aria-label="Chart data pages">
+      <button type="button" (click)="previousPage()" [disabled]="currentPageNumber === 1">Previous</button>
+      <span aria-live="polite">
+        Showing {{ pageRangeStart }}–{{ pageRangeEnd }} of {{ totalPointCount }} values
+        (page {{ currentPageNumber }} of {{ pageCount }}). The table below contains the full report.
+      </span>
+      <button type="button" (click)="nextPage()" [disabled]="currentPageNumber === pageCount">Next</button>
+    </nav>
   }
 </section>
